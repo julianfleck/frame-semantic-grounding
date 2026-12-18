@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "frame-semantic-grounding"
+version = "0.1.0"
+description = "Ground frame and role predictions in source text. Unofficial. Not affiliated with or endorsed by the FrameNet project at ICSI Berkeley."
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["frame-annotation-records==0.1.0"]
+
+[project.optional-dependencies]
+fst = [
+    "frame-semantic-transformer==1.1.0",
+    "transformers==5.3.0",
+    "torch>=2.6,<3",
+    "sentencepiece==0.2.1",
+    "tokenizers==0.22.2",
+    "protobuf==5.29.6",
+]
+structured = ["jsonschema>=4.22,<5", "referencing>=0.35,<1"]
+test = ["pytest>=8", "jsonschema>=4.22,<5", "referencing>=0.35,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE", "/pyproject.toml"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/frame_semantic_grounding"]
+
+[tool.ruff]
+line-length = 100
